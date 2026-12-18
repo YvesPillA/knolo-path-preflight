@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="title desc">
+ <title id="title">Two takes, one destination</title>
+ <desc id="desc">The files differ in case and accent encoding. Exact, ASCII-only and NFC-only policies keep them separate. NFC with ASCII folding gives both the key mix/take-é.wav.</desc>
+ <rect width="1000" height="340" rx="18" fill="#e4eeff"/>
+ <g font-family="Segoe UI,Arial,sans-serif" fill="#142949">
+  <text x="36" y="47" font-weight="700" font-size="27">Two takes, one destination</text>
+  <text x="36" y="76" font-size="17">The accent looks identical on screen. Compare the code points.</text>
+  <g fill="white">
+   <rect x="36" y="100" width="402" height="84" rx="10"/>
+   <rect x="36" y="200" width="402" height="84" rx="10"/>
+  </g>
+  <g font-family="Consolas,monospace" font-size="23">
+   <text x="55" y="133">Mix/<tspan fill="#943711" font-weight="bold">T</tspan>ake-<tspan fill="#943711" font-weight="bold">é</tspan>.wav</text>
+   <text x="55" y="233">Mix/<tspan fill="#943711" font-weight="bold">t</tspan>ake-<tspan fill="#943711" font-weight="bold">e&#x301;</tspan>.wav</text>
+  </g>
+  <g fill="#465c7d" font-size="17">
+   <text x="55" y="163">Capital T    ·    U+00E9</text>
+   <text x="55" y="263">Lowercase t    ·    U+0065 U+0301</text>
+  </g>
+  <path d="M438 142 C521 142 469 192 552 192 H628 M438 242 C521 242 469 192 552 192" stroke="#2948cb" stroke-width="4" fill="none"/>
+  <circle cx="552" cy="192" r="8" fill="#2948cb"/>
+  <path d="M617 183l14 9-14 9" fill="none" stroke="#2948cb" stroke-width="4"/>
+  <text text-anchor="middle" x="545" y="126" font-size="16">NFC followed by</text>
+  <text text-anchor="middle" x="545" y="148" font-size="16">ASCII folding</text>
+  <rect x="641" y="133" width="323" height="118" rx="12" fill="#2948cb"/>
+  <text x="665" y="168" font-size="17" fill="#e4eeff">Shared comparison key</text>
+  <text x="665" y="214" font-family="Consolas,monospace" font-size="26" fill="#fff">mix/take-é.wav</text>
+  <text x="36" y="318" font-size="17" fill="#465c7d">Exact, ASCII alone and NFC alone keep the names distinct.</text>
+  <text x="641" y="288" font-size="19" fill="#943711" font-weight="700">Hold for a rename</text>
+ </g>
+</svg>

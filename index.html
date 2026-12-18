@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Path Preflight · Compare file names before handoff</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="policy.js" defer></script>
+    <script src="worksheet.js" defer></script>
+  </head>
+  <body>
+    <header class="mast">
+      <svg aria-hidden="true" width="46" height="40" viewBox="0 0 46 40">
+        <path fill="#304ed6" d="M1 4h17l6 6h20v25H1z" />
+        <path
+          d="M7 16h8c8 0 6 7 14 7h8M7 30h8c8 0 6-7 14-7"
+          stroke="white"
+          stroke-width="3"
+          fill="none"
+        />
+        <circle cx="36" cy="23" r="4" fill="#ffcd69" />
+      </svg>
+      <h1>Path Preflight</h1>
+      <span>Offline worksheet</span>
+    </header>
+    <main>
+      <p class="question">Will every file keep its own name?</p>
+      <p class="lede">
+        Compare the same inventory under four matching rules. Everything runs locally.
+      </p>
+      <noscript
+        >Enable JavaScript in this local page, or use the command line in the README.</noscript
+      >
+      <div class="workspace">
+        <section class="input">
+          <label for="example">Example</label>
+          <select id="example">
+            <option value="studio">Studio takes</option>
+            <option value="prefix">Blocked folder</option>
+            <option value="merge">Mixed folders</option>
+            <option value="repeated">Repeated row</option>
+            <option value="fixed">Revised names</option>
+            <option value="custom" disabled>Custom list</option>
+          </select>
+          <div class="caption">
+            <label for="paths">File list</label>
+            <button id="reset" type="button">Reset example</button>
+          </div>
+          <textarea
+            id="paths"
+            rows="7"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-describedby="format"
+            dir="ltr"
+          ></textarea>
+          <p id="format">
+            One relative file path per line. Use / for folders. Spaces count. No files are read.
+          </p>
+          <p id="error" role="alert" hidden></p>
+        </section>
+        <section class="proof" aria-label="Decision">
+          <div class="outcome">
+            <div id="decision" role="status" aria-live="polite"></div>
+            <span id="policy-name"></span>
+          </div>
+          <h2 id="reason"></h2>
+          <div id="diagram">
+            <div class="source">
+              <span id="left-row"></span>
+              <bdi id="left"></bdi>
+            </div>
+            <div class="source">
+              <span id="right-row"></span>
+              <bdi id="right"></bdi>
+            </div>
+            <svg class="flow" preserveAspectRatio="none" viewBox="0 0 400 42" aria-hidden="true">
+              <path
+                d="M96 0v7c0 23 104 4 104 31M304 0v7c0 23-104 4-104 31"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                vector-effect="non-scaling-stroke"
+              />
+              <circle cx="200" cy="37" r="4" fill="currentColor" />
+            </svg>
+            <div class="target"><span>Shared key</span><bdi id="target"></bdi></div>
+          </div>
+          <p id="action"></p>
+          <div class="links">
+            <a id="guide" href="skills/overlap/SKILL.md">Read the rule</a>
+            <a id="proof-link" href="evidence/overlap.verify.json">View verification</a>
+            <button id="next" type="button" hidden>Next finding</button>
+          </div>
+        </section>
+      </div>
+      <section class="switchboard">
+        <h2>What changes the decision?</h2>
+        <div id="policies" role="group" aria-label="Select a matching policy"></div>
+        <p id="policy-detail"></p>
+      </section>
+      <details id="inspect">
+        <summary>Inspect the original Unicode code points</summary>
+        <div id="points"></div>
+      </details>
+      <footer>
+        <p>
+          Ask the receiver which rules apply. A clear result covers only the selected comparisons.
+        </p>
+        <p>
+          Knolo receipts document the guidance retrieved. Run <code>npm run verify</code> to check
+          the saved receipts locally.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
